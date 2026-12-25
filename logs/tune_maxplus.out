@@ -1,0 +1,36 @@
+maxplus 0 {'lr': 0.0007958237777327988, 'weight_decay': 0.0007085992381849237, 'head_init_mult': 0.21609966177434364} {'acc': 68.62, 'train_seconds': 263.4388510809995, 'diverged': False, 'final_loss': 0.8698155879974365}
+maxplus 1 {'lr': 0.00318923992323397, 'weight_decay': 0.0001248555318808921, 'head_init_mult': 0.8844351402380611} {'acc': 78.8, 'train_seconds': 262.6783931890004, 'diverged': False, 'final_loss': 0.49872174859046936}
+maxplus 2 {'lr': 0.0015385049879361845, 'weight_decay': 0.014671463762237663, 'head_init_mult': 0.19024779224185684} {'acc': 73.22, 'train_seconds': 262.2012587119998, 'diverged': False, 'final_loss': 0.7360047698020935}
+maxplus 3 {'lr': 0.008023494236117859, 'weight_decay': 0.0006563961877488657, 'head_init_mult': 0.11136771725005677} {'acc': 79.42, 'train_seconds': 262.2125466890002, 'diverged': False, 'final_loss': 0.4904361665248871}
+maxplus 4 {'lr': 0.002283641659283683, 'weight_decay': 0.0185181660066483, 'head_init_mult': 0.9350879204879881} {'acc': 78.06, 'train_seconds': 224.4058715430001, 'diverged': False, 'final_loss': 0.5875349044799805}
+maxplus 5 {'lr': 0.0018813907305813328, 'weight_decay': 0.019027903101264707, 'head_init_mult': 0.2989238067886944} {'acc': 77.3, 'train_seconds': 219.20981968900014, 'diverged': False, 'final_loss': 0.5956870317459106}
+maxplus 6 {'lr': 0.001219294377524807, 'weight_decay': 0.08881020225594075, 'head_init_mult': 1.1393970768224921} {'acc': 75.5, 'train_seconds': 226.97266131200013, 'diverged': False, 'final_loss': 0.6188144683837891}
+maxplus 7 {'lr': 0.0007486517456233229, 'weight_decay': 0.010144872995403969, 'head_init_mult': 0.10668875346809097} {'acc': 67.68, 'train_seconds': 222.60285847499836, 'diverged': False, 'final_loss': 0.8942530751228333}
+maxplus 8 {'lr': 0.000476586417735142, 'weight_decay': 0.05632300445204175, 'head_init_mult': 1.0929810308282149} {'acc': 62.52, 'train_seconds': 218.9979686689985, 'diverged': False, 'final_loss': 1.000251054763794}
+maxplus 9 {'lr': 0.002961066221518531, 'weight_decay': 0.012099189034410686, 'head_init_mult': 0.7730632142305619} {'acc': 77.1, 'train_seconds': 219.10748747800244, 'diverged': False, 'final_loss': 0.586091160774231}
+maxplus 10 {'lr': 0.0006882619204816793, 'weight_decay': 0.0025190753804647313, 'head_init_mult': 0.8985467638185289} {'acc': 70.24, 'train_seconds': 219.17355602099997, 'diverged': False, 'final_loss': 0.8685022592544556}
+maxplus 11 {'lr': 0.001262670257168011, 'weight_decay': 0.00024190637520352085, 'head_init_mult': 2.022053724060898} {'acc': 78.22, 'train_seconds': 219.19960215000174, 'diverged': False, 'final_loss': 0.5822975635528564}
+maxplus confirm 3 1001 79.32
+maxplus confirm 3 1002 80.24
+maxplus confirm 1 1001 80.6
+maxplus confirm 1 1002 76.78
+maxplus confirm 11 1001 78.24
+maxplus confirm 11 1002 78.08
+maxplus_muon 0 {'lr': 0.0005834313672360487, 'weight_decay': 0.02921725836490334, 'head_init_mult': 0.25553150278964304, 'lr_muon': 0.0030794503343985337} {'acc': 75.48, 'train_seconds': 258.5643359509995, 'diverged': False, 'final_loss': 0.6701998114585876}
+maxplus_muon 1 {'lr': 0.004699327182847145, 'weight_decay': 7.060661939823979e-05, 'head_init_mult': 0.1585263066544388, 'lr_muon': 0.023118342833351246} {'acc': 83.06, 'train_seconds': 256.75666190800257, 'diverged': False, 'final_loss': 0.3133464455604553}
+maxplus_muon 2 {'lr': 0.0013776284987286746, 'weight_decay': 0.0005837393291074607, 'head_init_mult': 0.27067752919943855, 'lr_muon': 0.029236690273910817} {'acc': 82.32, 'train_seconds': 236.0391217360011, 'diverged': False, 'final_loss': 0.45201271772384644}
+maxplus_muon 3 {'lr': 0.0004086840003548033, 'weight_decay': 6.190628132633175e-05, 'head_init_mult': 0.6641495423749735, 'lr_muon': 0.040146050448875696} {'acc': 78.68, 'train_seconds': 213.62858162799967, 'diverged': False, 'final_loss': 0.5480398535728455}
+maxplus_muon 4 {'lr': 0.009860323528954747, 'weight_decay': 0.002341784491276843, 'head_init_mult': 0.12896838537429062, 'lr_muon': 0.02440347943697184} {'acc': 83.26, 'train_seconds': 212.3326874459999, 'diverged': False, 'final_loss': 0.33241885900497437}
+maxplus_muon 5 {'lr': 0.002244576543615669, 'weight_decay': 0.0038910649268448843, 'head_init_mult': 0.9476838908318054, 'lr_muon': 0.0025047515648324143} {'acc': 79.12, 'train_seconds': 212.61566554599995, 'diverged': False, 'final_loss': 0.5490198135375977}
+maxplus_muon 6 {'lr': 0.0014788219822475294, 'weight_decay': 0.012419107179900477, 'head_init_mult': 2.8237904467241237, 'lr_muon': 0.037591094594923456} {'acc': 84.38, 'train_seconds': 212.951296225001, 'diverged': False, 'final_loss': 0.39381325244903564}
+maxplus_muon 7 {'lr': 0.0017646515062812868, 'weight_decay': 1.3472067241802952e-05, 'head_init_mult': 1.2420605256787718, 'lr_muon': 0.015174236656301816} {'acc': 82.42, 'train_seconds': 212.92630774899953, 'diverged': False, 'final_loss': 0.400579571723938}
+maxplus_muon 8 {'lr': 0.007013855328762505, 'weight_decay': 2.6781693398864626e-05, 'head_init_mult': 0.9332563869477806, 'lr_muon': 0.04944273710930902} {'acc': 85.4, 'train_seconds': 212.26191178000227, 'diverged': False, 'final_loss': 0.3129305839538574}
+maxplus_muon 9 {'lr': 0.007911701898335323, 'weight_decay': 0.0001267463073008906, 'head_init_mult': 2.275269249841476, 'lr_muon': 0.0020358208051175324} {'acc': 81.3, 'train_seconds': 211.96936766900035, 'diverged': False, 'final_loss': 0.40328213572502136}
+maxplus_muon 10 {'lr': 0.0019830619748315383, 'weight_decay': 1.656504201642256e-05, 'head_init_mult': 0.4836384415066562, 'lr_muon': 0.005422723805548721} {'acc': 80.18, 'train_seconds': 212.69418631199733, 'diverged': False, 'final_loss': 0.5902301073074341}
+maxplus_muon 11 {'lr': 0.0024060896833694953, 'weight_decay': 0.029247327529095608, 'head_init_mult': 0.5290228142320289, 'lr_muon': 0.024952510113652068} {'acc': 83.36, 'train_seconds': 213.14727540499734, 'diverged': False, 'final_loss': 0.4077693819999695}
+maxplus_muon confirm 8 1001 85.46
+maxplus_muon confirm 8 1002 85.48
+maxplus_muon confirm 6 1001 84.8
+maxplus_muon confirm 6 1002 85.18
+maxplus_muon confirm 11 1001 85.24
+maxplus_muon confirm 11 1002 84.18

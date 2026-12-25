@@ -1,0 +1,14 @@
+{
+ "arm": "quat",
+ "trial": 2,
+ "seed": 1001,
+ "cfg": {
+  "lr": 0.006019686144776226,
+  "weight_decay": 0.002054557034674454,
+  "head_init_mult": 0.20897453164855875
+ },
+ "acc": 89.46,
+ "train_seconds": 199.84902034200059,
+ "diverged": false,
+ "final_loss": 0.1328456997871399
+}

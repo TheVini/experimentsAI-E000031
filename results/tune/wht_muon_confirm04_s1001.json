@@ -1,0 +1,15 @@
+{
+ "arm": "wht_muon",
+ "trial": 4,
+ "seed": 1001,
+ "cfg": {
+  "lr": 0.004069083308522339,
+  "weight_decay": 1.7961983568607046e-05,
+  "head_init_mult": 0.6271836229786171,
+  "lr_muon": 0.020048122982059536
+ },
+ "acc": 87.9,
+ "train_seconds": 189.1466692920003,
+ "diverged": false,
+ "final_loss": 0.20818431675434113
+}

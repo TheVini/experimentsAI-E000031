@@ -1,0 +1,13 @@
+{
+ "arm": "maxplus",
+ "trial": 4,
+ "cfg": {
+  "lr": 0.002283641659283683,
+  "weight_decay": 0.0185181660066483,
+  "head_init_mult": 0.9350879204879881
+ },
+ "acc": 78.06,
+ "train_seconds": 224.4058715430001,
+ "diverged": false,
+ "final_loss": 0.5875349044799805
+}

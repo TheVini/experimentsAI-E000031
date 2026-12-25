@@ -1,0 +1,10 @@
+dense {'acc': 64.34, 'train_seconds': 11.998785279000003, 'diverged': False, 'final_loss': 1.0894463062286377}
+dense_muon {'acc': 66.1, 'train_seconds': 5.013142423000318, 'diverged': False, 'final_loss': 1.0877337455749512}
+wht {'acc': 62.0, 'train_seconds': 3.8813371810001627, 'diverged': False, 'final_loss': 1.1956980228424072}
+wht_muon {'acc': 62.34, 'train_seconds': 6.093480952000391, 'diverged': False, 'final_loss': 1.1548962593078613}
+quat {'acc': 63.84, 'train_seconds': 4.300099428000067, 'diverged': False, 'final_loss': 1.0877437591552734}
+quat_muon {'acc': 65.16, 'train_seconds': 7.683239302999937, 'diverged': False, 'final_loss': 1.081451416015625}
+logmix {'acc': 64.16, 'train_seconds': 4.730099645000337, 'diverged': False, 'final_loss': 1.059905767440796}
+logmix_muon {'acc': 64.46, 'train_seconds': 6.624959849000334, 'diverged': False, 'final_loss': 1.030824899673462}
+maxplus {'acc': 23.84, 'train_seconds': 4.5309900529991864, 'diverged': False, 'final_loss': 2.0654754638671875}
+maxplus_muon {'acc': 27.4, 'train_seconds': 5.482874428000287, 'diverged': False, 'final_loss': 1.9983749389648438}

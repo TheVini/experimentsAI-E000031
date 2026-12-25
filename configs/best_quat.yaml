@@ -1,0 +1,6 @@
+arm: quat
+head_init_mult: 0.22050384992136343
+lr: 0.006984316909706842
+val_acc_mean3: 89.62
+val_acc_seed1000: 89.08
+weight_decay: 0.001178484251574677

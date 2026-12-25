@@ -1,0 +1,6 @@
+arm: wht
+head_init_mult: 0.21554740299723657
+lr: 0.005492673482072053
+val_acc_mean3: 88.48
+val_acc_seed1000: 88.6
+weight_decay: 0.014982738065872239

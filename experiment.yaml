@@ -1,0 +1,166 @@
+id: E000031
+title: Does Muon help structured (non-dense) head layers? Walsh-Hadamard, quaternion, mixed log-domain and max-plus heads
+  against AdamW (CIFAR-10)
+slug: muon-non-dense-layers
+status: concluded
+derived_from: E000013
+techniques:
+- Muon
+- orthogonalized optimizers
+- Walsh-Hadamard transform
+- quaternion layers
+- log-domain layers
+- max-plus layers
+- equivalence testing (TOST)
+references:
+- title: 'Delving into Muon and Beyond: Deep Analysis and Extensions (arXiv:2602.04669), found in the 2026-12-24 search'
+  url: https://arxiv.org/abs/2602.04669
+  reason: frames Muon as spectral normalization, not a universally superior optimizer
+- title: 'Teon: Tensorized Orthonormalization Beyond Layer-Wise Muon (arXiv:2601.23261), found in the 2026-12-24 search'
+  url: https://arxiv.org/abs/2601.23261
+  reason: orthogonalization beyond individual 2-D layers
+- title: OLion (arXiv:2602.01105), found in the 2026-12-24 search
+  url: https://arxiv.org/abs/2602.01105
+  reason: spectral and sign-based update hybrid; related to the sign-like update Muon gives for vectors
+- title: E000013-r2, E000009, E000014-r2, E000019-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000013
+  reason: parents for the layer definitions and the r2 tuning protocol
+fields:
+- optimization
+- structured neural network layers
+hypothesis:
+  h1: On a shared CIFAR-10 conv trunk with a two-layer head of width 256, replacing AdamW by Muon on the head tensors (declared
+    per layer family in README 2.2) changes test accuracy by at least 1.0 pp (two-sided, Holm-significant) for at least one
+    of the four non-dense families (WHT, quaternion, mixed log-domain, max-plus), with equal tuning budget per arm (12 independent
+    trials of 30 epochs, best 3 confirmed on 3 tuning seeds).
+  h0: All four non-dense differences are equivalent within +-1.0 pp (TOST, alpha 0.05); a comparison that is neither different
+    nor equivalent is reported as inconclusive. The dense head is the Muon reference (fifth comparison, same family).
+  preregistered_on: '2026-12-24'
+  preregistered_commit: ec98e27
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Muon
+- structured layers
+- equivalence testing
+- negative results
+- reproducibility
+pros:
+- Muon is a +5.82 pp improvement for the max-plus head (79.91% to 85.74%, d = 4.3, Holm p < 0.0001, 10 seeds), the one non-dense
+  family where the AdamW arm trains badly
+- For the Walsh-Hadamard, quaternion and mixed log-domain heads Muon is equivalent to AdamW within +-1.0 pp (TOST), so the
+  choice of optimizer does not matter for them in this setup
+- Muon does not diverge in any of the 100 final runs and the quaternion head with Muon is the best arm (89.35%)
+cons:
+- Muon does not improve any head that already trains well (WHT 0.00, quaternion +0.34, log-domain -0.24, dense -0.35 pp)
+- The max-plus head stays 3.2 pp behind the dense Muon head, so the gain closes only part of the gap and says little about
+  its usefulness
+- Muon arms tune one more hyperparameter (lr_muon), and the max-plus AdamW learning rate (0.008) is near the upper edge of
+  the searched range (0.01), so part of the +5.82 pp may be an under-tuned baseline
+- For the Walsh-Hadamard head Muon reduces to normalized momentum on 1 x n rows, not a matrix orthogonalization
+potential_benefits: Tells us to keep AdamW for the structured heads that already train well and to try Muon when a structured
+  layer trains badly with AdamW (max-plus here)
+conclusion: 'H1 is supported only through the max-plus head: with 12 independent trials of 30 epochs per arm and 10 seeds,
+  Muon improves the max-plus head by +5.82 pp on CIFAR-10 (95% CI [+4.47, +7.18], d = 4.3, Holm p < 0.0001), but that head
+  stays 3.2 pp behind the dense Muon head and 3.5 pp behind the dense AdamW head, and its AdamW arm sits at the upper edge
+  of the learning-rate range. For the Walsh-Hadamard (0.00 pp), quaternion (+0.34 pp), mixed log-domain (-0.24 pp) and dense
+  heads (-0.35 pp) Muon is equivalent to AdamW within +-1.0 pp (TOST). One dataset, one small trunk, 30 epochs.'
+abstract: Muon was designed for dense 2-D weights, and our earlier structured-layer experiments used AdamW. We trained CIFAR-10
+  models with a shared conv trunk and a two-layer head from five families (dense, Walsh-Hadamard, quaternion, mixed log-domain,
+  max-plus) with AdamW or Muon on the head tensors declared in advance, 12 independent tuning trials of 30 epochs per arm,
+  the best 3 confirmed on 3 tuning seeds, and 10 final seeds. Muon was equivalent to AdamW within +-1.0 pp for the dense,
+  Walsh-Hadamard, quaternion and log-domain heads. For the max-plus head, whose AdamW arm trained poorly (79.9%), Muon gave
+  +5.8 pp (85.7%), still 3.2 pp behind the dense head.
+concluded_on: '2026-12-25'
+findings:
+- id: F-122
+  kind: positive
+  statement: 'Muon on the weight matrix of a max-plus head (y_j = max_i (x_i + W_ji)) against AdamW, CIFAR-10, shared conv
+    trunk, 12 independent 30-epoch tuning trials per arm with 3 tuning seeds for the best candidates, 10 seeds: +5.82 pp test
+    accuracy (85.74% against 79.91%, 95% CI [+4.47, +7.18], d = 4.3, Holm p < 0.0001); the AdamW max-plus arm has a learning
+    rate near the upper edge of the searched range and one more hyperparameter (lr_muon) is tuned in the Muon arm.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-123
+  kind: 'null'
+  statement: Muon on the head tensors against AdamW is equivalent within +-1.0 pp (TOST p < 0.001 each, Holm over 5) for the
+    Walsh-Hadamard head (0.00 pp, CI [-0.22, +0.22]), the quaternion head (+0.34 pp, [+0.14, +0.53]), the mixed log-domain
+    head (-0.24 pp, [-0.40, -0.08]) and the dense head (-0.35 pp, [-0.58, -0.11]); two of these are Holm-significant but far
+    below the pre-registered 1.0 pp; CIFAR-10, 10 seeds, 30 epochs.
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-124
+  kind: negative
+  statement: 'The max-plus head is much worse than the dense head under the same optimizer: -9.35 pp with AdamW (79.91% against
+    89.27%, 95% CI [-10.70, -8.00]) and -3.18 pp with Muon ([-3.50, -2.86]); the Walsh-Hadamard head is 0.76-1.11 pp below
+    the dense head (exploratory, uncorrected).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.5
+    justification:
+      N: 'Muon is documented for 2-D hidden weights and recent work extends orthogonalization to tensors (Teon 2601.23261)
+        or mixes it with sign updates (OLion 2602.01105); the two 2026-12-24 searches (snippet-level) found no work applying
+        Muon to Walsh-Hadamard, quaternion, log-domain or max-plus layers: a known optimizer on new layer types, not a new
+        method.'
+      E: '10 seeds per arm, 10 arms, independent 30-epoch tuning draws with 3 tuning seeds, Holm over 5 with TOST within +-1.0
+        pp: one difference confirmed (max-plus +5.82 pp, d = 4.3, p < 0.0001) and four equivalences shown; scored 3.0 because
+        it is one dataset and one trunk, Muon arms tune an extra hyperparameter, and the max-plus AdamW baseline sits at the
+        edge of its learning-rate range.'
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit ec98e27); one-command script; CIFAR-10
+        downloads automatically; 15 h of summed run time (6 h wall) on one consumer GPU; the run was stopped once after 11
+        tuning files to run one experiment at a time and resumed from the stored files; no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison of optimizers on a small CIFAR-10 model; the layers are research prototypes.'
+      A: 'Practical gain: none for heads that already train (Muon is equivalent to AdamW); the +5.8 pp for the max-plus head
+        is a repair of a badly trained layer that remains 3 pp behind the dense head, not a usable gain on a standard benchmark.'
+      C: Muon and orthogonalized optimizers are active topics (several 2026 papers in the searches); structured and max-plus
+        layers are a niche.
+    search_queries:
+    - Muon optimizer applied to non-standard layers max-plus tropical log-domain neural network
+    - Muon optimizer structured layers Walsh-Hadamard quaternion diagonal parameterization orthogonalized update
+  last_commit:
+    date: '2026-12-25'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 3.5
+    justification:
+      N: 'Muon is documented for 2-D hidden weights and recent work extends orthogonalization to tensors (Teon 2601.23261)
+        or mixes it with sign updates (OLion 2602.01105); the two 2026-12-24 searches (snippet-level) found no work applying
+        Muon to Walsh-Hadamard, quaternion, log-domain or max-plus layers: a known optimizer on new layer types, not a new
+        method.'
+      E: '10 seeds per arm, 10 arms, independent 30-epoch tuning draws with 3 tuning seeds, Holm over 5 with TOST within +-1.0
+        pp: one difference confirmed (max-plus +5.82 pp, d = 4.3, p < 0.0001) and four equivalences shown; scored 3.0 because
+        it is one dataset and one trunk, Muon arms tune an extra hyperparameter, and the max-plus AdamW baseline sits at the
+        edge of its learning-rate range.'
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit ec98e27); one-command script; CIFAR-10
+        downloads automatically; 15 h of summed run time (6 h wall) on one consumer GPU; the run was stopped once after 11
+        tuning files to run one experiment at a time and resumed from the stored files; no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison of optimizers on a small CIFAR-10 model; the layers are research prototypes.'
+      A: 'Practical gain: none for heads that already train (Muon is equivalent to AdamW); the +5.8 pp for the max-plus head
+        is a repair of a badly trained layer that remains 3 pp behind the dense head, not a usable gain on a standard benchmark.'
+      C: Muon and orthogonalized optimizers are active topics (several 2026 papers in the searches); structured and max-plus
+        layers are a niche.
+    search_queries:
+    - Muon optimizer applied to non-standard layers max-plus tropical log-domain neural network
+    - Muon optimizer structured layers Walsh-Hadamard quaternion diagonal parameterization orthogonalized update

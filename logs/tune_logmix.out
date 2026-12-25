@@ -1,0 +1,36 @@
+logmix 0 {'lr': 0.0007485278592288408, 'weight_decay': 0.0008887417368411685, 'head_init_mult': 0.5727670096419492} {'acc': 86.34, 'train_seconds': 125.6306029749976, 'diverged': False, 'final_loss': 0.24276524782180786}
+logmix 1 {'lr': 0.005778306213385261, 'weight_decay': 0.0003990794686176382, 'head_init_mult': 0.2977283943559922} {'acc': 88.74, 'train_seconds': 124.54836550400069, 'diverged': False, 'final_loss': 0.08086367696523666}
+logmix 2 {'lr': 0.004521223104445673, 'weight_decay': 0.0005654391960117702, 'head_init_mult': 0.744933442711514} {'acc': 88.46, 'train_seconds': 124.62539530100184, 'diverged': False, 'final_loss': 0.11902988702058792}
+logmix 3 {'lr': 0.0005190865351329508, 'weight_decay': 0.0002156733854229941, 'head_init_mult': 0.10721948734521922} {'acc': 85.24, 'train_seconds': 124.59745832699991, 'diverged': False, 'final_loss': 0.21898911893367767}
+logmix 4 {'lr': 0.008032122659808572, 'weight_decay': 7.295193852338885e-05, 'head_init_mult': 0.17368509285238104} {'acc': 88.82, 'train_seconds': 124.44762890999846, 'diverged': False, 'final_loss': 0.13480274379253387}
+logmix 5 {'lr': 0.0060799468081941645, 'weight_decay': 0.0003446867376889279, 'head_init_mult': 0.14726548455073474} {'acc': 89.04, 'train_seconds': 124.54493262399774, 'diverged': False, 'final_loss': 0.14264661073684692}
+logmix 6 {'lr': 0.000320222477145526, 'weight_decay': 0.0004904842013043185, 'head_init_mult': 0.8302096571553449} {'acc': 83.1, 'train_seconds': 124.72338327300531, 'diverged': False, 'final_loss': 0.3356873095035553}
+logmix 7 {'lr': 0.002892463780510591, 'weight_decay': 0.00015572858341968693, 'head_init_mult': 0.4723139880960712} {'acc': 88.56, 'train_seconds': 124.68039196400059, 'diverged': False, 'final_loss': 0.14657849073410034}
+logmix 8 {'lr': 0.007749094195011636, 'weight_decay': 0.003745098797226672, 'head_init_mult': 1.340709695909211} {'acc': 88.48, 'train_seconds': 125.205103743996, 'diverged': False, 'final_loss': 0.1246238499879837}
+logmix 9 {'lr': 0.005633095188411252, 'weight_decay': 0.00018062055145575038, 'head_init_mult': 0.23163386687298604} {'acc': 88.7, 'train_seconds': 124.68786882199493, 'diverged': False, 'final_loss': 0.111427441239357}
+logmix 10 {'lr': 0.0012181405165245952, 'weight_decay': 0.0003135204286525935, 'head_init_mult': 0.1346654182450685} {'acc': 86.68, 'train_seconds': 124.77645182700508, 'diverged': False, 'final_loss': 0.1972578465938568}
+logmix 11 {'lr': 0.001953948204296746, 'weight_decay': 2.169214402352675e-05, 'head_init_mult': 0.4492850170802889} {'acc': 87.64, 'train_seconds': 124.75497591600288, 'diverged': False, 'final_loss': 0.16440919041633606}
+logmix confirm 5 1001 89.34
+logmix confirm 5 1002 89.94
+logmix confirm 4 1001 89.48
+logmix confirm 4 1002 89.74
+logmix confirm 1 1001 89.5
+logmix confirm 1 1002 89.3
+logmix_muon 0 {'lr': 0.0010072473994668164, 'weight_decay': 0.019600534210046955, 'head_init_mult': 0.17939133751918246, 'lr_muon': 0.05961528575947351} {'acc': 87.24, 'train_seconds': 263.7855090209996, 'diverged': False, 'final_loss': 0.16647861897945404}
+logmix_muon 1 {'lr': 0.006180540183263675, 'weight_decay': 1.968307551238552e-05, 'head_init_mult': 0.3610686761988813, 'lr_muon': 0.09609998886695556} {'acc': 85.02, 'train_seconds': 262.88244300599763, 'diverged': False, 'final_loss': 0.10469968616962433}
+logmix_muon 2 {'lr': 0.0006986475742748611, 'weight_decay': 0.0004975904853027122, 'head_init_mult': 0.37379197097560934, 'lr_muon': 0.004602261912344617} {'acc': 86.22, 'train_seconds': 263.2233860740016, 'diverged': False, 'final_loss': 0.18022549152374268}
+logmix_muon 3 {'lr': 0.0018541501998449428, 'weight_decay': 0.0003161442141936169, 'head_init_mult': 0.15366154540042515, 'lr_muon': 0.009113386629237314} {'acc': 87.72, 'train_seconds': 142.78841609600204, 'diverged': False, 'final_loss': 0.09263312816619873}
+logmix_muon 4 {'lr': 0.00453100456287205, 'weight_decay': 0.0007759470374471391, 'head_init_mult': 1.5602015997774337, 'lr_muon': 0.005288992925216765} {'acc': 87.38, 'train_seconds': 206.7143584899968, 'diverged': False, 'final_loss': 0.12963980436325073}
+logmix_muon 5 {'lr': 0.001916387230308133, 'weight_decay': 0.004508779149547602, 'head_init_mult': 0.2591100717406996, 'lr_muon': 0.021267558552543905} {'acc': 87.26, 'train_seconds': 207.58458114300447, 'diverged': False, 'final_loss': 0.11391809582710266}
+logmix_muon 6 {'lr': 0.0003910595973902069, 'weight_decay': 0.007906010843490874, 'head_init_mult': 1.0004728580423716, 'lr_muon': 0.09545715170739254} {'acc': 84.32, 'train_seconds': 207.4298651900026, 'diverged': False, 'final_loss': 0.2537868022918701}
+logmix_muon 7 {'lr': 0.0067170190851664445, 'weight_decay': 0.011037454528794977, 'head_init_mult': 0.6843840782541614, 'lr_muon': 0.007222926862196354} {'acc': 87.86, 'train_seconds': 207.3047835749967, 'diverged': False, 'final_loss': 0.1102534681558609}
+logmix_muon 8 {'lr': 0.00206973844281359, 'weight_decay': 0.007700550962670223, 'head_init_mult': 0.7770217601281902, 'lr_muon': 0.017827910668084864} {'acc': 87.38, 'train_seconds': 207.28305293800076, 'diverged': False, 'final_loss': 0.08722708374261856}
+logmix_muon 9 {'lr': 0.0015081392272476976, 'weight_decay': 5.759564212051276e-05, 'head_init_mult': 0.12204839352149946, 'lr_muon': 0.05267367265673865} {'acc': 86.56, 'train_seconds': 207.2068665179977, 'diverged': False, 'final_loss': 0.16310223937034607}
+logmix_muon 10 {'lr': 0.009243825582262147, 'weight_decay': 5.4015984816289557e-05, 'head_init_mult': 2.0280381323457823, 'lr_muon': 0.06299641060670301} {'acc': 75.98, 'train_seconds': 148.00285792100476, 'diverged': False, 'final_loss': 0.1001436710357666}
+logmix_muon 11 {'lr': 0.0007117139069870154, 'weight_decay': 0.002941655661682517, 'head_init_mult': 1.148395141218711, 'lr_muon': 0.02937692104511602} {'acc': 85.52, 'train_seconds': 241.88223402400035, 'diverged': False, 'final_loss': 0.14328575134277344}
+logmix_muon confirm 7 1001 89.48
+logmix_muon confirm 7 1002 88.98
+logmix_muon confirm 3 1001 88.18
+logmix_muon confirm 3 1002 88.06
+logmix_muon confirm 4 1001 88.0
+logmix_muon confirm 4 1002 88.54

@@ -1,0 +1,14 @@
+{
+ "arm": "quat_muon",
+ "trial": 10,
+ "cfg": {
+  "lr": 0.002823127900341269,
+  "weight_decay": 6.624089465423617e-05,
+  "head_init_mult": 0.28286055371659186,
+  "lr_muon": 0.056941948574618435
+ },
+ "acc": 87.86,
+ "train_seconds": 561.1500329310002,
+ "diverged": false,
+ "final_loss": 0.1836436688899994
+}

@@ -1,0 +1,14 @@
+{
+ "arm": "maxplus_muon",
+ "seed": 0,
+ "cfg": {
+  "lr": 0.007013855328762505,
+  "weight_decay": 2.6781693398864626e-05,
+  "head_init_mult": 0.9332563869477806,
+  "lr_muon": 0.04944273710930902
+ },
+ "acc": 86.14,
+ "train_seconds": 262.2876665399999,
+ "diverged": false,
+ "final_loss": 0.28632813692092896
+}

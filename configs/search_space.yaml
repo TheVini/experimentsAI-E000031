@@ -1,0 +1,21 @@
+# E000031. Equal tuning budget per arm: 12 random-search trials with INDEPENDENT draws per arm (own random stream), each trained 30 epochs (as long as
+# the final runs). Stage 1: all 12 trials, tuning seed 1000. Stage 2: the best 3 trials are re-run with tuning seeds 1001 and 1002 (own 45k/5k split each);
+# the winner has the best mean validation accuracy. AdamW arms tune 3 hyperparameters; Muon arms tune 4 (lr_muon, the learning rate of Muon on the head tensors).
+sampler_seed: 20261224
+n_trials: 12
+epochs_tune: 30
+epochs_final: 30
+tune_seeds: [1000, 1001, 1002]
+confirm_top: 3
+batch_size: 256
+lr:            {dist: loguniform, low: 3.0e-4, high: 1.0e-2}   # AdamW (everything for AdamW arms; trunk, BatchNorm, biases, classifier and non-matrix head tensors for Muon arms)
+weight_decay:  {dist: loguniform, low: 1.0e-5, high: 1.0e-1}   # AdamW and Muon (decoupled)
+head_init_mult: {dist: loguniform, low: 0.1,    high: 3.0}
+lr_muon:       {dist: loguniform, low: 2.0e-3, high: 1.0e-1}   # Muon arms only
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+arms:
+  dense, dense_muon:     "Linear(128,256)+BN+ReLU, Linear(256,256)+BN+ReLU; Muon on the two weight matrices (reference: Muon on a dense head)"
+  wht, wht_muon:         "D2 H D1 (fixed WHT, learnable diagonals); Muon on the diagonals as 1 x n rows (degenerate case: normalized momentum)"
+  quat, quat_muon:       "quaternion linear layers (4 component matrices each); Muon on each component matrix separately"
+  logmix, logmix_muon:   "half dense, half log-domain multiplicative units (E000019 layer); Muon on the dense weight and the log-domain exponent matrix; the input reparametrization a, c stays on AdamW"
+  maxplus, maxplus_muon: "max-plus layers y_j = max_i (x_i + W_ji); Muon on W"

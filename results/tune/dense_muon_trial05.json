@@ -1,0 +1,14 @@
+{
+ "arm": "dense_muon",
+ "trial": 5,
+ "cfg": {
+  "lr": 0.00035622321754800426,
+  "weight_decay": 0.014469085314491422,
+  "head_init_mult": 0.1644498994949635,
+  "lr_muon": 0.015295376039979698
+ },
+ "acc": 84.54,
+ "train_seconds": 204.6816829950003,
+ "diverged": false,
+ "final_loss": 0.21834245324134827
+}

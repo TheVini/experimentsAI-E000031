@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000031: Does Muon help structured (non-dense) head layers? Walsh-Hadamard, quaternion, mixed log-domain and max-plus heads against AdamW (CIFAR-10)"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000031"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Muon was designed for dense 2-D weights, and our earlier structured-layer experiments used AdamW. We trained CIFAR-10 models with a shared conv trunk and a two-layer head from five families (dense, Walsh-Hadamard, quaternion, mixed log-domain, max-plus) with AdamW or Muon on the head tensors declared in advance, 12 independent tuning trials of 30 epochs per arm, the best 3 confirmed on 3 tuning seeds, and 10 final seeds. Muon was equivalent to AdamW within +-1.0 pp for the dense, Walsh-Hadamard, quaternion and log-domain heads. For the max-plus head, whose AdamW arm trained poorly (79.9%), Muon gave +5.8 pp (85.7%), still 3.2 pp behind the dense head."
+keywords:
+  - "Muon"
+  - "structured layers"
+  - "equivalence testing"
+  - "negative results"
+  - "reproducibility"
