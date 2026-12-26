@@ -6,11 +6,15 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25643940"
 version: "1.0.0"
 date-released: "2026-12-25"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000031"
 identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000031"
+    description: "Hugging Face dataset with the raw results of this experiment"
   - type: url
     value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
     description: "Hugging Face Space listing all published experiments"
